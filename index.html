@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>ขอโทษนะคนเก่ง ❤️</title>
+
+  <!-- ฟอนต์ Mali -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Mali", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top, #ffb6d9 0%, transparent 35%),
+        linear-gradient(135deg, #ff6fae, #c84b9b, #6b3fa0);
+      color: white;
+      overflow-x: hidden;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -30px;
+      font-size: 20px;
+      animation: floatUp linear forwards;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 0.8;
+      }
+
+      to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      width: min(92%, 850px);
+      margin: auto;
+      padding: 60px 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 30px;
+      padding: 45px 30px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    }
+
+    .emoji {
+      font-size: 70px;
+      animation: heartbeat 1.5s infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.15);
+      }
+    }
+
+    h1 {
+      margin-top: 20px;
+      font-size: clamp(30px, 6vw, 52px);
+      font-weight: 700;
+    }
+
+    .subtitle {
+      margin-top: 12px;
+      font-size: 20px;
+      opacity: 0.9;
+      font-weight: 500;
+    }
+
+    .letter {
+      margin: 35px auto;
+      max-width: 700px;
+      background: rgba(255,255,255,0.94);
+      color: #4b2940;
+      padding: 35px;
+      border-radius: 22px;
+      text-align: left;
+      line-height: 2;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    }
+
+    .letter h2 {
+      text-align: center;
+      color: #d43f82;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .letter p {
+      margin-bottom: 18px;
+      font-weight: 500;
+    }
+
+    .highlight {
+      color: #d43f82;
+      font-weight: 700;
+    }
+
+    .promise {
+      margin: 25px 0;
+      padding: 20px;
+      background: #fff0f7;
+      border-left: 5px solid #e85d9b;
+      border-radius: 10px;
+    }
+
+    .promise strong {
+      font-weight: 700;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 25px;
+    }
+
+    button {
+      border: none;
+      border-radius: 50px;
+      padding: 15px 30px;
+      font-family: "Mali", sans-serif;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.25s;
+      font-weight: 700;
+    }
+
+    #forgiveBtn {
+      background: white;
+      color: #d43f82;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    #forgiveBtn:hover {
+      transform: scale(1.08);
+    }
+
+    #angryBtn {
+      background: rgba(0,0,0,0.25);
+      color: white;
+    }
+
+    #angryBtn:hover {
+      transform: translateX(80px);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    #success {
+      margin-top: 35px;
+      padding: 30px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 25px;
+      animation: appear 0.7s ease;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    #success h2 {
+      font-size: 35px;
+      margin-bottom: 15px;
+      font-weight: 700;
+    }
+
+    .signature {
+      margin-top: 30px;
+      text-align: right;
+      font-weight: 700;
+      color: #d43f82;
+    }
+
+    .footer {
+      margin-top: 30px;
+      opacity: 0.75;
+      font-size: 14px;
+      font-weight: 400;
+    }
+
+    @media (max-width: 600px) {
+
+      .container {
+        padding: 25px 0;
+      }
+
+      .card {
+        padding: 30px 18px;
+      }
+
+      .letter {
+        padding: 25px 20px;
+      }
+
+      .letter p {
+        font-size: 16px;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="card">
+
+      <div class="emoji">🥺❤️</div>
+
+      <h1>ขอโทษนะคนเก่ง</h1>
+
+      <p class="subtitle">
+        เว็บนี้ทำขึ้นมาเพื่อคนที่เค้ารักที่สุด
+      </p>
+
+      <div class="letter">
+
+        <h2>💌 ถึงเธอ...</h2>
+
+        <p>
+          เค้ารู้ว่าครั้งนี้อ้วนเสียใจมาก ๆ
+          และเค้าก็รู้ด้วยว่าเรื่องที่เราทะเลาะกัน
+          <span class="highlight">มันเป็นแต่เรื่องเดิมๆ</span>
+        </p>
+
+        <p>
+          เค้าขอโทษที่ที่ผ่านมาเค้ารู้ว่าอะไรทำให้อ้วนเสียใจ
+          แต่เค้าก็ยังไม่ยอมปรับตัวเองจริง ๆ
+          ทั้งที่อ้วนเคยบอก เคยเตือน และเคยให้โอกาสเค้ามาหลายครั้งแล้ว
+        </p>
+
+        <p>
+          เค้าไม่อยากพูดว่า
+          <span class="highlight">"เค้าจะปรับ"</span>
+          อีกแล้ว ถ้าสุดท้ายมันเป็นแค่คำพูด
+          เพราะเค้าเข้าใจว่าคำพูดของเค้าอาจไม่ได้มีความหมาย
+          ถ้าการกระทำของเค้ายังเหมือนเดิม
+        </p>
+
+        <div class="promise">
+
+          <strong>สิ่งที่เค้าอยากทำจากนี้ ❤️</strong>
+
+          <br><br>
+
+          เค้าจะปรับอยากให้อ้วนให้โอกาศเค้าจริงๆนะ มันอาจดูเห็นแกคัวนิดหนึ่งเค้าไม่อยากเสียอ้วนเลย
+
+          <br><br>
+
+          ขอโทษนะคนเก่งของเค้า ไม่เสียมึงไปเลยเว้ยยย
+          <strong>
+           ให้โอกาศเค้าเถอะะ ไออ้วนนน
+          </strong>
+
+        </div>
+
+        <p>
+          เค้าไม่ขอให้เธอหายโกรธทันที
+          ไม่ขอให้เธอลืมสิ่งที่ทำ
+          และไม่อยากบังคับให้อ้วนต้องให้อภัยเค้า
+        </p>
+
+        <p>
+          เค้าแค่อยากให้เธอรู้ว่า
+          <span class="highlight">ป๋องรักกุ๊กไก่จริง ๆ</span>
+          และเค้าไม่อยากเสียอ้วน
+        </p>
+
+        <p>
+          ขอโทษนะแต่เหลือเวลาอีกไม่นานแล้วอยากให้อ้วนคิดดีๆ ไม่อยากให้กดดันไม่ต้องรีบตอบนะ
+          ขอให้สอบผ่านนะ คนเก่งของเค้า
+        </p>
+
+        <div class="signature">
+          ขอโทษจริง ๆ นะ ❤️<br>
+          จากคนที่รักเธอมาก ๆ
+        </div>
+
+      </div>
+
+      <h2>🥺 ให้โอกาสเค้าแก้ได้ไหม?</h2>
+
+      <div class="buttons">
+
+        <button id="forgiveBtn" onclick="forgive()">
+          ให้อภัยเค้า ❤️
+        </button>
+
+        <button id="angryBtn" onclick="stillAngry()">
+          ยังโกรธอยู่ 😤
+        </button>
+
+      </div>
+
+      <div id="success" class="hidden">
+
+        <h2>เย้... 🥹❤️</h2>
+
+        <p>
+          ขอบคุณที่ยังให้โอกาสเค้านะ
+        </p>
+
+        <p>
+          คราวนี้เค้าจะไม่ขอให้อ้วนนเชื่อจากคำพูด
+          แต่เค้าจะพยายามทำให้ไออ้วนเห็ย
+        </p>
+
+        <br>
+
+        <p>
+          เค้ารักเธอนะ ❤️
+        </p>
+
+        <p>
+          และเค้าจะพยายามเป็นแฟนที่ดีขึ้น
+          ไม่ใช่แค่วันนี้ แต่ต่อจากนี้ด้วย
+        </p>
+
+      </div>
+
+      <div class="footer">
+        Made with ❤️ because I don't want to lose you.
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    function createHeart() {
+
+      const heart = document.createElement("div");
+
+      heart.classList.add("heart");
+
+      const hearts = [
+        "❤️",
+        "💕",
+        "💗",
+        "💖",
+        "💘",
+        "🥺"
+      ];
+
+      heart.innerHTML =
+        hearts[Math.floor(Math.random() * hearts.length)];
+
+      heart.style.left =
+        Math.random() * 100 + "vw";
+
+      heart.style.fontSize =
+        (Math.random() * 20 + 15) + "px";
+
+      heart.style.animationDuration =
+        (Math.random() * 5 + 5) + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 10000);
+    }
+
+    setInterval(createHeart, 500);
+
+
+    function forgive() {
+
+      const success =
+        document.getElementById("success");
+
+      success.classList.remove("hidden");
+
+      for (let i = 0; i < 30; i++) {
+        setTimeout(createHeart, i * 80);
+      }
+
+      document.getElementById("forgiveBtn").innerHTML =
+        "ขอบคุณที่ให้อภัยเค้านะ ❤️";
+
+      document.getElementById("angryBtn").style.display =
+        "none";
+
+      window.scrollTo({
+        top: document.body.scrollHeight,
+        behavior: "smooth"
+      });
+    }
+
+
+    function stillAngry() {
+
+      const button =
+        document.getElementById("angryBtn");
+
+      const messages = [
+        "โอเค เค้ารอได้ 🥺",
+        "ยังโกรธอยู่จริง ๆ เหรอ 😭",
+        "เค้าขอโทษนะ...",
+        "ขออีกโอกาสได้ไหม 🥺",
+        "เค้าจะไม่หนีไปไหน ❤️",
+        "เค้ารอจนกว่าอ้วนจะพร้อมนะ"
+      ];
+
+      const random =
+        messages[Math.floor(Math.random() * messages.length)];
+
+      button.innerHTML = random;
+
+      const x =
+        Math.random() * 160 - 80;
+
+      const y =
+        Math.random() * 100 - 50;
+
+      button.style.transform =
+        `translate(${x}px, ${y}px)`;
+    }
+
+  </script>
+
+</body>
+</html>
